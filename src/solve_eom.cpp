@@ -51,9 +51,9 @@ void velocity_verlet_a()
     atom.rz[i] = atom.rz_p[i] + grabdzdt1 *(1.0e-10/1.0e-12)* dt;
   }
   if ((ifgrab2 == 1)&&(atom.group[i] == grab2num)) {
-    atom.rx[i] = atom.rx_p[i] + grabdxdt2 *(1.0e10/1.0e-12)* dt;
-    atom.ry[i] = atom.ry_p[i] + grabdydt2 *(1.0e10/1.0e-12)* dt;
-    atom.rz[i] = atom.rz_p[i] + grabdzdt2 *(1.0e10/1.0e-12)* dt;
+    atom.rx[i] = atom.rx_p[i] + grabdxdt2 *(1.0e-10/1.0e-12)* dt;
+    atom.ry[i] = atom.ry_p[i] + grabdydt2 *(1.0e-10/1.0e-12)* dt;
+    atom.rz[i] = atom.rz_p[i] + grabdzdt2 *(1.0e-10/1.0e-12)* dt;
   }
       }
     }
@@ -121,15 +121,15 @@ void gear_pc_predic()
 	if (atom.mfx[i] == true) { atom.rx[i] = atom.rx_p[i]; atom.vx[i] = 0.0; }
 	if (atom.mfy[i] == true) { atom.ry[i] = atom.ry_p[i]; atom.vy[i] = 0.0; }
 	if (atom.mfz[i] == true) { atom.rz[i] = atom.rz_p[i]; atom.vz[i] = 0.0; }
-  if ((ifgrab1 == 1)&&(i == grab1num)) {
-    atom.rx[i] = atom.rx_p[i] + grabdxdt1 * dt;
-    atom.ry[i] = atom.ry_p[i] + grabdydt1 * dt;
-    atom.rz[i] = atom.rz_p[i] + grabdzdt1 * dt;
+  if ((ifgrab1 == 1)&&(atom.group[i] == grab1num)) {
+    atom.rx[i] = atom.rx_p[i] + grabdxdt1 * (1.0e-10 / 1.0e-12) * dt;
+    atom.ry[i] = atom.ry_p[i] + grabdydt1 * (1.0e-10 / 1.0e-12) * dt;
+    atom.rz[i] = atom.rz_p[i] + grabdzdt1 * (1.0e-10 / 1.0e-12) * dt;
   }
-  if ((ifgrab1 == 2)&&(i == grab2num)) {
-    atom.rx[i] = atom.rx_p[i] + grabdxdt2 * dt;
-    atom.ry[i] = atom.ry_p[i] + grabdydt2 * dt;
-    atom.rz[i] = atom.rz_p[i] + grabdzdt2 * dt;
+  if ((ifgrab2 == 1)&&(atom.group[i] == grab2num)) {
+    atom.rx[i] = atom.rx_p[i] + grabdxdt2 * (1.0e-10 / 1.0e-12) * dt;
+    atom.ry[i] = atom.ry_p[i] + grabdydt2 * (1.0e-10 / 1.0e-12) * dt;
+    atom.rz[i] = atom.rz_p[i] + grabdzdt2 * (1.0e-10 / 1.0e-12) * dt;
   }
       }
     }
@@ -247,15 +247,15 @@ void gear_pc_nphpr_predic()
 	if (atom.mfx[i] == true) { atom.rx[i] = atom.rx_p[i]; atom.vx[i] = 0.0; }
 	if (atom.mfy[i] == true) { atom.ry[i] = atom.ry_p[i]; atom.vy[i] = 0.0; }
 	if (atom.mfz[i] == true) { atom.rz[i] = atom.rz_p[i]; atom.vz[i] = 0.0; }
-  if ((ifgrab1 == 1)&&(i == grab1num)) {
-    atom.rx[i] = atom.rx_p[i] + grabdxdt1 * dt;
-    atom.ry[i] = atom.ry_p[i] + grabdydt1 * dt;
-    atom.rz[i] = atom.rz_p[i] + grabdzdt1 * dt;
+  if ((ifgrab1 == 1)&&(atom.group[i] == grab1num)) {
+    atom.rx[i] = atom.rx_p[i] + grabdxdt1 * (1.0e-10 / 1.0e-12) * dt;
+    atom.ry[i] = atom.ry_p[i] + grabdydt1 * (1.0e-10 / 1.0e-12) * dt;
+    atom.rz[i] = atom.rz_p[i] + grabdzdt1 * (1.0e-10 / 1.0e-12) * dt;
   }
-  if ((ifgrab1 == 2)&&(i == grab2num)) {
-    atom.rx[i] = atom.rx_p[i] + grabdxdt2 * dt;
-    atom.ry[i] = atom.ry_p[i] + grabdydt2 * dt;
-    atom.rz[i] = atom.rz_p[i] + grabdzdt2 * dt;
+  if ((ifgrab2 == 1)&&(atom.group[i] == grab2num)) {
+    atom.rx[i] = atom.rx_p[i] + grabdxdt2 * (1.0e-10 / 1.0e-12) * dt;
+    atom.ry[i] = atom.ry_p[i] + grabdydt2 * (1.0e-10 / 1.0e-12) * dt;
+    atom.rz[i] = atom.rz_p[i] + grabdzdt2 * (1.0e-10 / 1.0e-12) * dt;
   }
       }
     }
@@ -493,15 +493,15 @@ void gear_pc_nvtpr_predic()
 	if (atom.mfx[i] == true) { atom.rx[i] = atom.rx_p[i]; atom.vx[i] = 0.0; }
 	if (atom.mfy[i] == true) { atom.ry[i] = atom.ry_p[i]; atom.vy[i] = 0.0; }
 	if (atom.mfz[i] == true) { atom.rz[i] = atom.rz_p[i]; atom.vz[i] = 0.0; }
-  if ((ifgrab1 == 1)&&(i == grab1num)) {
-    atom.rx[i] = atom.rx_p[i] + grabdxdt1 * ang * dt;
-    atom.ry[i] = atom.ry_p[i] + grabdydt1 * ang * dt;
-    atom.rz[i] = atom.rz_p[i] + grabdzdt1 * ang * dt;
+  if ((ifgrab1 == 1)&&(atom.group[i] == grab1num)) {
+    atom.rx[i] = atom.rx_p[i] + grabdxdt1 * (1.0e-10 / 1.0e-12) * dt;
+    atom.ry[i] = atom.ry_p[i] + grabdydt1 * (1.0e-10 / 1.0e-12) * dt;
+    atom.rz[i] = atom.rz_p[i] + grabdzdt1 * (1.0e-10 / 1.0e-12) * dt;
   }
-  if ((ifgrab1 == 2)&&(i == grab2num)) {
-    atom.rx[i] = atom.rx_p[i] + grabdxdt2 * ang * dt;
-    atom.ry[i] = atom.ry_p[i] + grabdydt2 * ang * dt;
-    atom.rz[i] = atom.rz_p[i] + grabdzdt2 * ang * dt;
+  if ((ifgrab2 == 1)&&(atom.group[i] == grab2num)) {
+    atom.rx[i] = atom.rx_p[i] + grabdxdt2 * (1.0e-10 / 1.0e-12) * dt;
+    atom.ry[i] = atom.ry_p[i] + grabdydt2 * (1.0e-10 / 1.0e-12) * dt;
+    atom.rz[i] = atom.rz_p[i] + grabdzdt2 * (1.0e-10 / 1.0e-12) * dt;
   }
       }
     }

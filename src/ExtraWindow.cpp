@@ -189,7 +189,7 @@ ExtraWindow::ExtraWindow() : BaseWindow(550, 750, "Extra analysis")
     ////    create_column(rigid_shift_column_width, rigid_shift_column_height);
     create_vertical_space(10);
     create_float_input(rigid_shift_column_width, 60,
-        "Separete at (z):", &rigid_shift_z);
+        "Separate at (z):", &rigid_shift_z);
     create_vertical_space(10);
     create_process_button(80, "Shift", control_cb, CB_RIGID_SHIFT);
     ////rigid_shift_column2->end();

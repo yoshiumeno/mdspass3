@@ -248,7 +248,12 @@ void md()
 	dt = reheat_dtm*1.0e-15;
 	velocity_random(reheat_temp);
 	for (int i=0; i<reheat_step; i++) {
-	  integral_a[0];potential();istep++;integral_b[0]; }
+	  integral_a[0]();
+      potential();
+      integral_b[0]();
+      vscale(reheat_temp);
+      istep++;
+    }
 	reheat_count--;
 	dt = dt_store; dtm = dt*1.0e15;
       } else {

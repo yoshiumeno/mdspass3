@@ -89,10 +89,10 @@ CreateConfigWindow::CreateConfigWindow()
         1000, 0);
     create_int_spinner(panel1_column_width - 30, 60, "# of rep in z:", &irepz, 1,
         1000, 0);
-    create_int_spinner(panel1_column_width - 30, 60, "m of (m, n):", &icntm, 1,
-        1000, 0);
-    create_int_spinner(panel1_column_width - 30, 60, "n of (m, n):", &icntn, 1,
-        1000, 0);
+    create_int_spinner(panel1_column_width - 30, 60, "m of (m, n):", &icntm, 0,
+        200, 0);
+    create_int_spinner(panel1_column_width - 30, 60, "n of (m, n):", &icntn, 0,
+        200, 0);
     create_float_spinner(panel1_column_width - 30, 60,
         "NT cell size (x/y) [ang]:", &cscnt, 10.0f, 200.0, 0.5,
         0);
@@ -246,7 +246,7 @@ CreateConfigWindow::CreateConfigWindow()
 
     // Cell dimension パネル の 4 行目です。
     Fl_Pack* cell_dimension_row4 = create_row(cell_dimension_width, 30);
-    create_check_button(80, "Flx atoms", &ifix_atoms);
+    create_check_button(80, "Fix atoms", &ifix_atoms);
     cell_dimension_row4->end();
     cell_dimension_panel->end();
 
@@ -345,7 +345,7 @@ CreateConfigWindow::CreateConfigWindow()
     const int rigid_shift_height = 140;
     RolloutPanel* rigid_shift_panel =
         new RolloutPanel(window_width, rigid_shift_width, rigid_shift_height,
-            "Rigit shift (xy plane)", false);
+            "Rigid shift (xy plane)", false);
     rigid_shift_panel->spacing(10);
     rigid_shift_panel->begin();
 
@@ -368,7 +368,7 @@ CreateConfigWindow::CreateConfigWindow()
         create_column(rigid_shift_column_width, rigid_shift_column_height);
     create_vertical_space(10);
     create_float_input(rigid_shift_column_width, 60,
-        "Separete at (z):", &rigid_shift_z);
+        "Separate at (z):", &rigid_shift_z);
     create_vertical_space(10);
     create_process_button(80, "Shift", control_cb, CB_RIGID_SHIFT);
     create_process_button(80, "Relax", control_cb, CB_RIGID_SHIFT_RELAX);

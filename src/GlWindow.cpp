@@ -183,7 +183,7 @@ int GlWindow::handle(int event)
                 for (int i = 0; i <= 15; i++) { rotmat[i] = 0; }
                 rotmat[0] = 1; rotmat[6] = -1; rotmat[9] = 1; rotmat[15] = 1;
                 obj_pos[0] = 0; obj_pos[1] = 0; obj_pos[2] = 0; scl = 1.0;
-                writedata_initialize();
+                //writedata_initialize(); //fixed 2026.12.03
 
             }
             else if (key == 'V')
@@ -210,12 +210,16 @@ void GlWindow::draw()
         resize(x(), y(), w(), h());
 
         // Dec 2025
-        change_ortho(x(), y(), w(), h());
+        //change_ortho(x(), y(), w(), h());
         glEnable(GL_LIGHTING);
         glEnable(GL_LIGHT0);
         glEnable(GL_DEPTH_TEST);
 
     }
+
+    // Jul 2026: moved this line from above to here
+    change_ortho(x(), y(), w(), h());
+
 
     // Dec 2025
     // display list が汚れていればここで作り直す（コンテキストは必ず current）
@@ -237,6 +241,7 @@ void GlWindow::change_ortho(int x, int y, int w, int h)
 
     glMatrixMode(GL_PROJECTION);
     glLoadIdentity();
+
     if (ortho_state)
     {
         GLfloat light0_ambient[] = { 0.1f, 0.1f, 0.3f, 1.0f };

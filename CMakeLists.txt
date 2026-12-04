@@ -33,3 +33,18 @@ target_link_libraries(mdspass3 ${OPENGL_LIBRARIES})
 target_link_libraries(mdspass3 ${LAPACK_LIBRARIES})
 target_link_libraries(mdspass3 ${BLAS_LIBRARIES})
 target_link_libraries(mdspass3 ${PNG_LIBRARIES})
+
+# ビルド時に再配布用ランタイムDLLが自動的に実行ファイル
+# と同じディレクトリにコピーされるよう設定（Win-MSVC）
+if(WIN32 AND MSVC)
+    set(CMAKE_INSTALL_SYSTEM_RUNTIME_LIBS_SKIP TRUE)
+    include(InstallRequiredSystemLibraries)
+
+    foreach(runtime_dll IN LISTS CMAKE_INSTALL_SYSTEM_RUNTIME_LIBS)
+        add_custom_command(TARGET mdspass3 POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                "${runtime_dll}"
+                "$<TARGET_FILE_DIR:mdspass3>"
+        )
+    endforeach()
+endif()

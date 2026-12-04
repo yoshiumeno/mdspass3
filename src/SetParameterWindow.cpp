@@ -391,7 +391,7 @@ SetParameterWindow::SetParameterWindow() : BaseWindow(600, 800, "Set parameter")
     create_int_spinner(150, 80, "Group #:", &grab1num, 0, MAXGROUP);
     grabgroup_row1->end();
     Fl_Pack* grabgroup_row2 = create_row(deformation_setting_panel_width/20, 25);
-    create_float_input(180, 60, "dx,dy,dz (A/ns)", &grabdxdt1);
+    create_float_input(180, 60, "dx,dy,dz (A/ps)", &grabdxdt1);
     create_float_input( 80, 60,                "", &grabdydt1);
     create_float_input( 80, 60,                "", &grabdzdt1);
     grabgroup_row2->end();
@@ -412,7 +412,7 @@ SetParameterWindow::SetParameterWindow() : BaseWindow(600, 800, "Set parameter")
     create_int_spinner(150, 80, "Group #:", &grab2num, 0, MAXGROUP);
     grabgroup_row5->end();
     Fl_Pack* grabgroup_row6 = create_row(deformation_setting_panel_width/20, 25);
-    create_float_input(180, 60, "dx,dy,dz (A/ns)", &grabdxdt2);
+    create_float_input(180, 60, "dx,dy,dz (A/ps)", &grabdxdt2);
     create_float_input( 80, 60,                "", &grabdydt2);
     create_float_input( 80, 60,                "", &grabdzdt2);
     grabgroup_row6->end();
@@ -502,9 +502,9 @@ SetParameterWindow::SetParameterWindow() : BaseWindow(600, 800, "Set parameter")
         10, 30, loading_type_panel_width - 50, loading_type_panel_height, true);
 
     // ラジオ ボタンを作成します。
-    create_radio_button(loading_type_panel_width - 20, "Hydro (Wall)", &cnt_load_algo, 1);
-    create_radio_button(loading_type_panel_width - 20, "Ring-force", &cnt_load_algo, 2);
-    create_radio_button(loading_type_panel_width - 20, "Ring-rigit", &cnt_load_algo, 3);
+    create_radio_button(loading_type_panel_width - 20, "Hydro (Wall)", &cnt_load_algo, 0);
+    create_radio_button(loading_type_panel_width - 20, "Ring-force", &cnt_load_algo, 1);
+    create_radio_button(loading_type_panel_width - 20, "Ring-rigid", &cnt_load_algo, 2);
     loading_type_pack->end();
     loading_type_frame->end();
 

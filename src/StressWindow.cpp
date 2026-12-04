@@ -66,7 +66,7 @@ StressWindow::StressWindow() : BaseWindow(600, 600, "Stress")
     // PR Setting パネルの 4 行目です。
     Fl_Pack* pr_setting_row4 = create_row(pr_setting_width, 30, 10);
     create_float_input(180, 100, "Damper:", &prdamper_val1);
-    create_float_input(180, 100, "Hv Limit", &strs_set_zx);
+    create_float_input(180, 100, "Hv Limit", &prlimit); //2026.12.04 fixed
     pr_setting_row4->end();
 
     // PR Setting パネルを終了します。

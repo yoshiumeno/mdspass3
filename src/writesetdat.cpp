@@ -144,14 +144,14 @@ void writesetdat(const char* fname)
   write_dat(fname, "grab_2_dzdt", grabdzdt2);
   write_dat(fname, "push_1", ifpush1);
   write_dat(fname, "push_1_group", push1num);
-  write_dat(fname, "grab_1_dxdt", pushfx1);
-  write_dat(fname, "grab_1_dydt", pushfy1);
-  write_dat(fname, "grab_1_dzdt", pushfz1);
+  write_dat(fname, "push_1_fx", pushfx1);
+  write_dat(fname, "push_1_fy", pushfy1);
+  write_dat(fname, "push_1_fz", pushfz1);
   write_dat(fname, "push_2", ifpush2);
   write_dat(fname, "push_2_group", push2num);
-  write_dat(fname, "grab_2_dxdt", pushfx2);
-  write_dat(fname, "grab_2_dydt", pushfy2);
-  write_dat(fname, "grab_2_dzdt", pushfz2);
+  write_dat(fname, "push_2_fx", pushfx2);
+  write_dat(fname, "push_2_fy", pushfy2);
+  write_dat(fname, "push_2_fz", pushfz2);
 
   printf("### Read %s end ###\n",fname);
 

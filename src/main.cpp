@@ -277,7 +277,7 @@ int   imerge = 0;
 char  current_config_name[100], current_qcelement_name[100];
 char  cwdname[80] = "aaa";
 //const char *potstring_list[] = {"Morse", "Pair", "GEAM", "Tersoff Si(B)", "Tersoff Si(C)", "Tersoff Si(B*)", "Tersoff C_Si_Ge", "Tersoff B_N_C", "Brenner", "EAM Mishin", "Dipole", "ADP", "AIREBO", "NiYSZ", "Vashishta", "AIREBO_BN", "SW GaN" };
-const char* ensemble_list[] = { "NVE", "NVT (scaling)", "NVT (thermostat)", "Relaxation (atom)", "NPH", "NPT", "NPH + PRdamper", "NPT + PRdamper", "Full relaxation (PRdampaer)", "Full relaxation (static)", "Diffusion MC" };
+const char* ensemble_list[] = { "NVE", "NVT (scaling)", "NVT (thermostat)", "Relaxation (atom)", "NPH", "NPT", "NPH + PRdamper", "NPT + PRdamper", "Full relaxation (PRdamper)", "Full relaxation (static)", "Diffusion MC" };
 const char* kpstring_list[] = { "fcc/dia", "bcc", "sc", "hcp", "chain" };
 const char* color_list[] = { "Red", "Blue", "Green", "Yellow", "Purple", "Gray", "Black", "White" };
 const char* sw_arg_list[] = { "GaN", "SiN" };
