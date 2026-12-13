@@ -82,6 +82,23 @@ Simply run `./mdspass3` (Linux or macOS) or `mdspass3.exe` (Windows).
 
 ---
 
+## Related tool: GB Generator
+
+[GB Generator](https://github.com/yoshiumeno/gb-generator) is a standalone Python tool developed in Umeno Laboratory for generating atomistic models of symmetric tilt grain boundaries.
+
+- Rotation-axis families: [001], [110], and [111]
+- Crystal structures: FCC, BCC, SC, diamond, zinc blende, rock salt, B2, and cubic perovskite
+- Interactive graphical user interface (GUI)
+- CONFIG and Extended XYZ file export
+
+GB Generator is used in Part II of the mdspass3 tutorial and exercises.
+
+**[Download GB Generator v1.5](https://github.com/yoshiumeno/gb-generator/releases/tag/v1.5)**
+
+Tutorials in English and Japanese are included in the distribution package.
+
+---
+
 ## License
 
 At this moment, the use of mdspass3 is limited to our collaborative research projects. If you wish to download or use the software, please make sure to contact Umeno Laboratory in advance.
