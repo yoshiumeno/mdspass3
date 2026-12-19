@@ -99,9 +99,34 @@ Tutorials in English and Japanese are included in the distribution package.
 
 ---
 
-## License
+## License and Terms of Use
 
-At this moment, the use of mdspass3 is limited to our collaborative research projects. If you wish to download or use the software, please make sure to contact Umeno Laboratory in advance.
+This software is freely available for:
+
+- Academic research
+- Education and personal learning
+- Internal industrial research and development
+- In-house technical training
+
+No registration or prior permission is required for these purposes.
+
+Users may modify the source code for their own use or for internal use within their organization. Redistribution of the software, including modified versions, is subject to the terms specified in the LICENSE file.
+
+Resale and incorporation into commercial products require prior written permission.
+
+Educational materials accompanying the software are subject to separate terms of use.
+
+Third-party libraries and components remain subject to their respective licenses.
+
+### Citation
+
+If you use this software in your research, we encourage you to acknowledge or cite it in your publications.
+
+### Disclaimer
+
+The software is provided as is, without warranty. Users are responsible for verifying the accuracy and suitability of the simulation results.
+
+For further information, please refer to the LICENSE file.
 
 ---
 
