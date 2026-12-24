@@ -35,7 +35,10 @@ mdspass3/
 ├── CMakeLists.txt   # CMake file
 ├── forWin/          # Pre-compiled binary for Windows
 ├── pot/             # Potential files
-├── Documents/       # Installation guide and other information
+├── Documents/       # Document files
+│   ├── CJS/         # Installation guide and other information
+│   ├── development/ # Records of development
+│   └── tutorials/   # Tutorials
 └── README.md        # This file
 
 ```

@@ -65,7 +65,9 @@ float slice_1min = 0, slice_1max = 1, slice_2min = 0, slice_2max = 1, slice_3min
 int trim_mode = 0, trim_cylinder_axis = 1;
 float trim_cylinder_diameter = 5.0, trim_cylinder_diameter2 = 5.0;
 float rigid_shift_z = 0.5, rigid_shift_dx = 0, rigid_shift_dy = 0, rigid_shift_dz = 0;
-int rigid_shift_xtimes = 10, rigid_shift_ytimes = 10, rigid_shift_relax_maxstep=100;
+int rigid_shift_xtimes = 10, rigid_shift_ytimes = 0, rigid_shift_relax_maxstep=500;
+int gsf_relax_normal = 1;
+float gsf_force_tolerance = 0.01f;
 int ifix_atoms;
 FILE* energyfile = fopen("energy.d", "w");
 FILE* stressfile = fopen("stress.d", "w");
@@ -168,7 +170,7 @@ void stretch_celladjust(float c1x, float c1y, float c1z,
 void slice(float r1min, float r1max, float r2min, float r2max, float r3min, float r3max);
 void rigid_shift(float, float, float, float);
 void rigid_shift_xy(float, float, float, float, int, int);
-int  rigid_shift_relax(float, int);
+int  rigid_shift_relax(int);
 void rotate_cell(float x, float y, float z, int reverse);
 void relax_fire_reset();
 void relax_cg_reset();
@@ -888,13 +890,13 @@ void control_cb(Fl_Widget* widget, long process_id)
     }
     if (id == CB_RIGID_SHIFT_XY)
     {
-        printf("Rigid shift output in gsf.d\n");
+        printf("GSF scan output in gsf.csv and gsf.d\n");
         rigid_shift_xy(rigid_shift_z, rigid_shift_dx, rigid_shift_dy, rigid_shift_dz,
             rigid_shift_xtimes, rigid_shift_ytimes);
     }
     if (id == CB_RIGID_SHIFT_RELAX) {
-        int irigrlx = rigid_shift_relax(rigid_shift_z, rigid_shift_relax_maxstep);
-        printf("Relaxation along z (above sep-z) took %d steps.\n",irigrlx); 
+        int irigrlx = rigid_shift_relax(rigid_shift_relax_maxstep);
+        printf("All-atom relaxation along z took %d steps.\n",irigrlx); 
     }
     if (( id == CB_FIRE ) || ( id == CB_REL ))
     {

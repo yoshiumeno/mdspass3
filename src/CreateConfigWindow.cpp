@@ -342,7 +342,7 @@ CreateConfigWindow::CreateConfigWindow()
 
     // Rigid shift (xy plane) パネルを作成します。
     const int rigid_shift_width = 600;
-    const int rigid_shift_height = 140;
+    const int rigid_shift_height = 220;
     RolloutPanel* rigid_shift_panel =
         new RolloutPanel(window_width, rigid_shift_width, rigid_shift_height,
             "Rigid shift (xy plane)", false);
@@ -357,9 +357,9 @@ CreateConfigWindow::CreateConfigWindow()
 
     create_vertical_space(10);
 
-    create_float_input(rigid_shift_column_width - 50, 80, "dx:", &rigid_shift_dx);
-    create_float_input(rigid_shift_column_width - 50, 80, "dy:", &rigid_shift_dy);
-    create_float_input(rigid_shift_column_width - 50, 80, "dz:", &rigid_shift_dz);
+    create_float_input(rigid_shift_column_width - 50, 80, "dx (A):", &rigid_shift_dx);
+    create_float_input(rigid_shift_column_width - 50, 80, "dy (A):", &rigid_shift_dy);
+    create_float_input(rigid_shift_column_width - 50, 80, "dz (A):", &rigid_shift_dz);
 
     rigid_shift_column1->end();
 
@@ -368,10 +368,10 @@ CreateConfigWindow::CreateConfigWindow()
         create_column(rigid_shift_column_width, rigid_shift_column_height);
     create_vertical_space(10);
     create_float_input(rigid_shift_column_width, 60,
-        "Separate at (z):", &rigid_shift_z);
+        "Cut z (frac.):", &rigid_shift_z);
     create_vertical_space(10);
     create_process_button(80, "Shift", control_cb, CB_RIGID_SHIFT);
-    create_process_button(80, "Relax", control_cb, CB_RIGID_SHIFT_RELAX);
+    create_process_button(130, "Relax all (z)", control_cb, CB_RIGID_SHIFT_RELAX);
     rigid_shift_column2->end();
 
     // Rigit shift パネルの 3 列目です。
@@ -379,11 +379,14 @@ CreateConfigWindow::CreateConfigWindow()
         create_column(rigid_shift_column_width, rigid_shift_column_height);
     create_vertical_space(10);
     create_int_input(rigid_shift_column_width, 60,
-        "times (x):", &rigid_shift_xtimes);
+        "Nx intervals:", &rigid_shift_xtimes);
     create_int_input(rigid_shift_column_width, 60,
-        "times (y):", &rigid_shift_ytimes);
+        "Ny intervals:", &rigid_shift_ytimes);
     create_vertical_space(10);
-    create_process_button(80, "Shift X-Y", control_cb, CB_RIGID_SHIFT_XY);
+    create_check_button(rigid_shift_column_width, "Relax normal (all)", &gsf_relax_normal);
+    create_int_input(rigid_shift_column_width, 60, "Max iterations:", &rigid_shift_relax_maxstep);
+    create_float_input(rigid_shift_column_width, 60, "Ftol (eV/A):", &gsf_force_tolerance);
+    create_process_button(100, "GSF Scan", control_cb, CB_RIGID_SHIFT_XY);
     rigid_shift_column3->end();
 
     rigid_shift_panel->end();
