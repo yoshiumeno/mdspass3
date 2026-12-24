@@ -1,0 +1,50 @@
+
+# Visual Studio and build directories
+/.vs/
+/build/.cmake/
+/build/CMakeFiles/
+/build/Testing/
+/build/CMakeCache.txt
+/build/cmake_install.cmake
+/build/build.ninja
+/build/.ninja_deps
+/build/.ninja_log
+/build/Makefile
+/build.tmp/
+/out/
+
+# Windows build artifacts
+/forWin/.cmake/
+/forWin/CMakeFiles/
+/forWin/Testing/
+/forWin/CMakeCache.txt
+/forWin/cmake_install.cmake
+/forWin/build.ninja
+/forWin/.ninja_deps
+/forWin/.ninja_log
+/forWin/mdspass3.exp
+/forWin/mdspass3.lib
+
+# Compiler intermediate files
+*.obj
+*.o
+*.pdb
+*.ilk
+
+# Simulation output files
+/forWin/cell.d
+/forWin/energy.d
+/forWin/stress.d
+/forWin/temp.d
+/forWin/ecall.d
+/forWin/ecnormal.d
+/forWin/ssnormal.d
+/forWin/gsf.csv
+/forWin/gsf.d
+
+# Temporary files
+.DS_Store
+Thumbs.db
+~$*.docx
+~$*.pptx
+__pycache__/
