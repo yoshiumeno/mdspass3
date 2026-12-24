@@ -24,6 +24,7 @@
 /forWin/.ninja_log
 /forWin/mdspass3.exp
 /forWin/mdspass3.lib
+/forWin/VSInheritEnvironments.txt
 
 # Compiler intermediate files
 *.obj
@@ -41,6 +42,8 @@
 /forWin/ssnormal.d
 /forWin/gsf.csv
 /forWin/gsf.d
+/forWin/misc.d
+/forWin/msd.d
 
 # Temporary files
 .DS_Store
