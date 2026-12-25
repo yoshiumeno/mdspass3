@@ -30,7 +30,6 @@ This repository contains the source code, and a pre-built binary for Windows.
 mdspass3/
 ├── CONFIG/          # Example configuration file
 ├── SETDAT/          # Example setting file
-├── build/           # working directory for Linux/macOS 
 ├── src/             # Source code, auxiliary libraries & build scripts for macOS
 ├── CMakeLists.txt   # CMake file
 ├── forWin/          # Pre-compiled binary for Windows
@@ -76,11 +75,34 @@ cd build
 make
 ```
 
+
 ### How to run
-Go down to `build/` (Linux or macOS) or `forWin` (Windows) directory and make sure that you have
-`CONFIG`, `SETDAT` and `pot/` in the directory.
-If not, copy them to the directory.
-Simply run `./mdspass3` (Linux or macOS) or `mdspass3.exe` (Windows).
+
+#### Linux/macOS
+
+After compilation, in the `build/` directory, prepare the
+initial configuration, simulation parameters and potential files.
+
+```bash
+test -e CONFIG || cp ../forWin/CONFIG .
+test -e SETDAT || cp ../forWin/SETDAT .
+test -d pot || cp -R ../pot .
+```
+
+The CONFIG and SETDAT files are platform-independent.
+Existing input files are not overwritten by these commands.
+
+Then run:
+
+```bash
+./mdspass3
+```
+
+#### Windows
+
+Open the `forWin/` directory and run `mdspass3.exe`.
+The required DLLs, CONFIG, SETDAT and potential files
+are included in this directory.
 
 
 ---

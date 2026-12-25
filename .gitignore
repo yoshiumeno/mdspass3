@@ -1,16 +1,7 @@
 
 # Visual Studio and build directories
 /.vs/
-/build/.cmake/
-/build/CMakeFiles/
-/build/Testing/
-/build/CMakeCache.txt
-/build/cmake_install.cmake
-/build/build.ninja
-/build/.ninja_deps
-/build/.ninja_log
-/build/Makefile
-/build.tmp/
+/build/
 /out/
 
 # Windows build artifacts
@@ -51,3 +42,6 @@ Thumbs.db
 ~$*.docx
 ~$*.pptx
 __pycache__/
+
+# others
+/cmaketest/build/
